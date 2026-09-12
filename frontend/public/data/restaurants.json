@@ -1,0 +1,60 @@
+[
+  {
+    "id": "spice-garden",
+    "name": "Spice Garden",
+    "location": "Nashik",
+    "riskLevel": "High",
+    "riskScore": 84,
+    "lastInspection": "05 Sep 2026",
+    "violations": 6,
+    "compliance": 62,
+    "pendingInspections": 1,
+    "reinspectionStatus": "Scheduled for 18 Sep 2026",
+    "riskReason": "Repeated food storage and temperature-control violations were recorded during the last two inspections.",
+    "inspections": [
+      { "date": "05 Sep 2026", "score": 62, "result": "Follow-up required" },
+      { "date": "12 Jun 2026", "score": 68, "result": "Conditional pass" },
+      { "date": "18 Mar 2026", "score": 74, "result": "Conditional pass" }
+    ],
+    "violationDetails": ["Improper food storage", "Temperature control", "Poor sanitation"],
+    "correctiveActions": ["Replace damaged cold-storage seals", "Submit a cleaning log", "Retrain kitchen staff"],
+    "complianceHistory": [62, 68, 74, 79],
+    "photos": ["Cold storage area", "Hand-washing station", "Food preparation counter"]
+  },
+  {
+    "id": "food-hub",
+    "name": "Food Hub",
+    "location": "Pune",
+    "riskLevel": "Medium",
+    "riskScore": 58,
+    "lastInspection": "28 Aug 2026",
+    "violations": 3,
+    "compliance": 81,
+    "pendingInspections": 0,
+    "reinspectionStatus": "Not required",
+    "riskReason": "Minor sanitation gaps were found, but the establishment has a strong recent compliance trend.",
+    "inspections": [{ "date": "28 Aug 2026", "score": 81, "result": "Pass" }],
+    "violationDetails": ["Minor sanitation gap", "Missing label"],
+    "correctiveActions": ["Update food labels"],
+    "complianceHistory": [74, 77, 79, 81],
+    "photos": ["Storage shelves", "Service counter"]
+  },
+  {
+    "id": "green-bites",
+    "name": "Green Bites",
+    "location": "Mumbai",
+    "riskLevel": "Low",
+    "riskScore": 19,
+    "lastInspection": "20 Aug 2026",
+    "violations": 1,
+    "compliance": 95,
+    "pendingInspections": 0,
+    "reinspectionStatus": "Not required",
+    "riskReason": "No significant risk indicators are currently present.",
+    "inspections": [{ "date": "20 Aug 2026", "score": 95, "result": "Pass" }],
+    "violationDetails": ["Missing date label"],
+    "correctiveActions": ["Add date labels to prepared food"],
+    "complianceHistory": [88, 91, 93, 95],
+    "photos": ["Kitchen entrance", "Preparation area"]
+  }
+]

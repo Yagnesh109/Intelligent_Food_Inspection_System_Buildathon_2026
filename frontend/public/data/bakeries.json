@@ -1,0 +1,20 @@
+[
+  {
+    "id": "morning-crumb",
+    "name": "Morning Crumb Bakery",
+    "location": "Mumbai",
+    "riskLevel": "Low",
+    "riskScore": 24,
+    "lastInspection": "30 Aug 2026",
+    "violations": 1,
+    "compliance": 92,
+    "pendingInspections": 0,
+    "reinspectionStatus": "Not required",
+    "riskReason": "The bakery maintains good sanitation and traceability controls.",
+    "inspections": [{ "date": "30 Aug 2026", "score": 92, "result": "Pass" }],
+    "violationDetails": ["Missing allergen notice"],
+    "correctiveActions": ["Display allergen information"],
+    "complianceHistory": [86, 89, 91, 92],
+    "photos": ["Baking area", "Display counter"]
+  }
+]

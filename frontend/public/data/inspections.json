@@ -1,0 +1,86 @@
+[
+  {
+    "id": "INS-001",
+    "establishment": "Spice Garden",
+    "establishmentCategory": "Restaurant",
+    "address": "12 Market Road, Nashik",
+    "riskLevel": "High",
+    "inspector": "Amit",
+    "date": "12 Sep 2026",
+    "type": "Routine",
+    "status": "Scheduled",
+    "checklist": [
+      { "name": "Temperature control", "status": "Pending" },
+      { "name": "Food storage", "status": "Pending" },
+      { "name": "Sanitation", "status": "Pending" },
+      { "name": "Pests", "status": "Pending" },
+      { "name": "Cross-contamination", "status": "Pending" },
+      { "name": "Expired food", "status": "Pending" },
+      { "name": "Food handling", "status": "Pending" },
+      { "name": "Facility hygiene", "status": "Pending" }
+    ],
+    "findings": [
+      { "violation": "Improper food storage", "severity": "High", "description": "Raw ingredients were stored above ready-to-eat food.", "evidence": "Cold storage shelf photo" },
+      { "violation": "Temperature control", "severity": "Critical", "description": "Walk-in cooler temperature exceeded the safe limit.", "evidence": "Thermometer reading photo" }
+    ],
+    "riskScore": 84,
+    "riskFactors": ["Repeated storage violations", "Temperature control failure", "Open corrective action"],
+    "correctiveActions": [
+      { "action": "Reorganize cold storage and separate raw ingredients", "deadline": "15 Sep 2026", "status": "Open", "proof": "Not submitted" },
+      { "action": "Calibrate cooler and submit temperature logs", "deadline": "15 Sep 2026", "status": "Open", "proof": "Not submitted" }
+    ],
+    "reinspection": { "date": "18 Sep 2026", "status": "Scheduled", "compliance": "Pending" }
+  },
+  {
+    "id": "INS-002",
+    "establishment": "Food Hub",
+    "establishmentCategory": "Restaurant",
+    "address": "44 FC Road, Pune",
+    "riskLevel": "Medium",
+    "inspector": "Priya",
+    "date": "08 Sep 2026",
+    "type": "Follow-up",
+    "status": "Completed",
+    "checklist": [
+      { "name": "Temperature control", "status": "Passed" },
+      { "name": "Food storage", "status": "Passed" },
+      { "name": "Sanitation", "status": "Passed" },
+      { "name": "Pests", "status": "Passed" },
+      { "name": "Cross-contamination", "status": "Passed" },
+      { "name": "Expired food", "status": "Passed" },
+      { "name": "Food handling", "status": "Passed" },
+      { "name": "Facility hygiene", "status": "Needs review" }
+    ],
+    "findings": [{ "violation": "Incomplete cleaning log", "severity": "Medium", "description": "The closing checklist was missing two entries.", "evidence": "Cleaning log photo" }],
+    "riskScore": 58,
+    "riskFactors": ["Incomplete cleaning record", "Improving compliance trend"],
+    "correctiveActions": [{ "action": "Complete and maintain the closing checklist", "deadline": "10 Sep 2026", "status": "Completed", "proof": "Updated cleaning log" }],
+    "reinspection": { "date": "Not required", "status": "Closed", "compliance": "81%" }
+  },
+  {
+    "id": "INS-003",
+    "establishment": "Green Bites",
+    "establishmentCategory": "Restaurant",
+    "address": "8 Lake View Road, Mumbai",
+    "riskLevel": "Low",
+    "inspector": "Rahul",
+    "date": "05 Sep 2026",
+    "type": "Routine",
+    "status": "Overdue",
+    "checklist": [
+      { "name": "Temperature control", "status": "Passed" },
+      { "name": "Food storage", "status": "Passed" },
+      { "name": "Sanitation", "status": "Passed" },
+      { "name": "Pests", "status": "Passed" },
+      { "name": "Cross-contamination", "status": "Passed" },
+      { "name": "Expired food", "status": "Passed" },
+      { "name": "Food handling", "status": "Passed" },
+      { "name": "Facility hygiene", "status": "Pending" }
+    ],
+    "findings": [{ "violation": "Missing date label", "severity": "Low", "description": "One prepared container did not have a preparation date.", "evidence": "Preparation counter photo" }],
+    "riskScore": 19,
+    "riskFactors": ["One open labeling issue", "Inspection follow-up overdue"],
+    "correctiveActions": [{ "action": "Add preparation dates to all containers", "deadline": "07 Sep 2026", "status": "Overdue", "proof": "Not submitted" }],
+    "reinspection": { "date": "20 Sep 2026", "status": "Required", "compliance": "Pending" }
+  }
+]

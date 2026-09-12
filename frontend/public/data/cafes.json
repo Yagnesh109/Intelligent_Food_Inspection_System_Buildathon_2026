@@ -1,0 +1,20 @@
+[
+  {
+    "id": "bean-street",
+    "name": "Bean Street Café",
+    "location": "Nashik",
+    "riskLevel": "Low",
+    "riskScore": 21,
+    "lastInspection": "26 Aug 2026",
+    "violations": 1,
+    "compliance": 94,
+    "pendingInspections": 0,
+    "reinspectionStatus": "Not required",
+    "riskReason": "The café has consistent inspection results and no open critical findings.",
+    "inspections": [{ "date": "26 Aug 2026", "score": 94, "result": "Pass" }],
+    "violationDetails": ["Minor cleaning gap"],
+    "correctiveActions": ["Refresh closing checklist"],
+    "complianceHistory": [89, 91, 93, 94],
+    "photos": ["Coffee station", "Seating area"]
+  }
+]

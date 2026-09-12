@@ -1,0 +1,20 @@
+[
+  {
+    "id": "north-campus-cafeteria",
+    "name": "North Campus Cafeteria",
+    "location": "Pune",
+    "riskLevel": "Medium",
+    "riskScore": 49,
+    "lastInspection": "22 Aug 2026",
+    "violations": 2,
+    "compliance": 86,
+    "pendingInspections": 1,
+    "reinspectionStatus": "Due by 22 Sep 2026",
+    "riskReason": "Peak-hour handling practices need a follow-up review.",
+    "inspections": [{ "date": "22 Aug 2026", "score": 86, "result": "Conditional pass" }],
+    "violationDetails": ["Crowded service line", "Incomplete handwashing record"],
+    "correctiveActions": ["Add a second service station"],
+    "complianceHistory": [80, 82, 84, 86],
+    "photos": ["Serving line", "Kitchen sinks"]
+  }
+]

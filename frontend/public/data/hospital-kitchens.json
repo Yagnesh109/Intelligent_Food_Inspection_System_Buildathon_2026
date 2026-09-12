@@ -1,0 +1,20 @@
+[
+  {
+    "id": "city-care-kitchen",
+    "name": "CityCare Hospital Kitchen",
+    "location": "Mumbai",
+    "riskLevel": "High",
+    "riskScore": 71,
+    "lastInspection": "01 Sep 2026",
+    "violations": 4,
+    "compliance": 69,
+    "pendingInspections": 1,
+    "reinspectionStatus": "Scheduled for 15 Sep 2026",
+    "riskReason": "Temperature control and allergen separation require immediate corrective action.",
+    "inspections": [{ "date": "01 Sep 2026", "score": 69, "result": "Follow-up required" }],
+    "violationDetails": ["Temperature control", "Allergen separation"],
+    "correctiveActions": ["Calibrate refrigeration units", "Separate allergen preparation zones"],
+    "complianceHistory": [77, 75, 72, 69],
+    "photos": ["Cold storage", "Preparation zone"]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "CA-001",
+    "action": "Fix food storage",
+    "establishment": "Spice Garden",
+    "violation": "Improper Storage",
+    "violationId": "V-001",
+    "priority": "High",
+    "dueDate": "15 Sep 2026",
+    "status": "Pending",
+    "responsiblePerson": "Spice Garden manager",
+    "requiredAction": "Reorganize cold storage and separate raw ingredients from ready-to-eat food.",
+    "proof": "Not uploaded",
+    "reinspection": "Scheduled for 18 Sep 2026",
+    "reinspectionResult": "Pending"
+  },
+  {
+    "id": "CA-002",
+    "action": "Deep clean kitchen",
+    "establishment": "Food Hub",
+    "violation": "Poor Sanitation",
+    "violationId": "V-002",
+    "priority": "Medium",
+    "dueDate": "12 Sep 2026",
+    "status": "In Progress",
+    "responsiblePerson": "Food Hub operations lead",
+    "requiredAction": "Complete a deep clean and maintain the closing sanitation checklist.",
+    "proof": "Cleaning photos under review",
+    "reinspection": "Scheduled for 16 Sep 2026",
+    "reinspectionResult": "Pending"
+  },
+  {
+    "id": "CA-003",
+    "action": "Seal storage entry points",
+    "establishment": "Green Bites",
+    "violation": "Pest Infestation",
+    "violationId": "V-003",
+    "priority": "Critical",
+    "dueDate": "08 Sep 2026",
+    "status": "Overdue",
+    "responsiblePerson": "Green Bites owner",
+    "requiredAction": "Arrange professional pest treatment and seal identified entry points.",
+    "proof": "Not uploaded",
+    "reinspection": "Required by 20 Sep 2026",
+    "reinspectionResult": "Not completed"
+  },
+  {
+    "id": "CA-004",
+    "action": "Update food labels",
+    "establishment": "Food Hub",
+    "violation": "Missing date label",
+    "violationId": "V-004",
+    "priority": "Low",
+    "dueDate": "05 Sep 2026",
+    "status": "Completed",
+    "responsiblePerson": "Food Hub kitchen lead",
+    "requiredAction": "Add preparation dates to all prepared food containers.",
+    "proof": "Updated labeling photos",
+    "reinspection": "Completed on 07 Sep 2026",
+    "reinspectionResult": "Compliant"
+  }
+]

@@ -1,0 +1,145 @@
+import os
+import uuid
+from google import genai
+from dotenv import load_dotenv
+from datetime import datetime
+from supabase import create_client, Client
+from .schemas import AssignedTask, TaskStatus
+from .schemas import PastInspection, EvidenceImage
+from .schemas import InspectorProfile
+from .schemas import SubmitReportRequest
+
+# Load environment variables from the .env file
+load_dotenv()
+
+# --- BULLETPROOF SUPABASE INITIALIZATION ---
+# This automatically strips any accidental spaces, quotes, or /rest/v1 paths 
+# from your .env file that cause the PGRST125 error.
+raw_url = os.getenv("SUPABASE_URL", "")
+supabase_url = raw_url.strip().strip('"').strip("'").replace("/rest/v1/", "").replace("/rest/v1", "").rstrip("/")
+
+raw_key = os.getenv("SUPABASE_KEY", "")
+supabase_key = raw_key.strip().strip('"').strip("'")
+
+supabase: Client = create_client(supabase_url, supabase_key)
+# -------------------------------------------
+
+
+def fetch_assigned_tasks(inspector_id: str, status_filter: TaskStatus | None = None):
+    # 1. Query the 'tasks' table for this inspector
+    query = supabase.table("tasks").select("*").eq("inspector_id", inspector_id)
+    
+    # 2. Apply status filter if provided
+    if status_filter:
+        query = query.eq("status", status_filter.value)
+         
+    response = query.execute()
+    
+    # 3. Convert the returned dictionary rows into Pydantic models
+    return [AssignedTask(**task) for task in response.data]
+
+
+# --- Past Inspections ---
+
+def fetch_past_inspections(inspector_id: str):
+    # Fetching all reports to populate the history view from the DB
+    response = supabase.table("past_reports").select("*").execute()
+    
+    # Supabase automatically parses the JSONB evidence array into a Python list of dicts,
+    # which Pydantic flawlessly maps to the EvidenceImage schema.
+    return [PastInspection(**report) for report in response.data]
+
+
+# --- Profile ---
+
+def fetch_inspector_profile(inspector_id: str):
+    # Fetch profile from the 'inspectors' table
+    response = supabase.table("inspectors").select("*").eq("inspector_id", inspector_id).execute()
+    
+    if response.data:
+        return InspectorProfile(**response.data[0])
+    
+    # Return a default if a different ID is tested and not found in DB
+    return InspectorProfile(
+        inspector_id=inspector_id,
+        name="Unknown Inspector",
+        email="unknown@foodsafety.gov.in",
+        phone="N/A",
+        assigned_region="Unassigned",
+        total_inspections_completed=0,
+        current_status="Offline"
+    )
+
+
+# --- Report Processing ---
+
+def ai_refine_text(raw_text: str) -> str:
+    """
+    Function Name: ai_refine_text
+    Purpose: Refines the raw observations provided by the inspector using the Gemini SDK.
+    Args:
+        raw_text (str): The unprocessed observations from the inspector.
+    Returns:
+        str: A professionally refined version of the observations.
+    """
+    """
+    Calls the new Gemini SDK to professionally format the inspector's raw field notes.
+    """
+    api_key = os.getenv("GEMINI_API_KEY")
+    
+    # Safety fallback if the API key is missing
+    if not api_key or api_key == "your_actual_api_key_here":
+        return (
+            f"**[Local Fallback] Standardized Observation:**\n"
+            f"Upon inspection, the following was noted: {raw_text.capitalize()}."
+        )
+
+    try:
+        # Using the new google.genai syntax
+        client = genai.Client(api_key=api_key)
+        
+        prompt = (
+            "You are a professional AI assistant for a government food safety inspector. "
+            "Your job is to take the inspector's raw, messy field notes and rewrite them into a clean, "
+            "grammatically perfect, and highly professional observation report. "
+            "Do not add any fabricated facts or extra information. Just refine what is provided in simple and easy language.\n\n"
+            f"Raw Notes: {raw_text}"
+        )
+        
+        response = client.models.generate_content(
+            model='gemini-3.5-flash',
+            contents=prompt
+        )
+        return response.text.strip()
+        
+    except Exception as e:
+        print(f"🚨 Gemini API Error: {e}")
+        # Fallback to prevent app crash during a live demo
+        return f"**Standardized Observation:**\n{raw_text.capitalize()}"
+
+def process_report_submission(report: SubmitReportRequest, inspector_id: str):
+    # 1. Update the task status to COMPLETED in the database
+    supabase.table("tasks").update({"status": TaskStatus.COMPLETED.value}).eq("task_id", report.task_id).execute()
+            
+    # 2. Fetch the restaurant and location details from the task to attach to the report
+    task_resp = supabase.table("tasks").select("restaurant, location").eq("task_id", report.task_id).execute()
+    restaurant_name = task_resp.data[0]["restaurant"] if task_resp.data else "Unknown Restaurant"
+    location_name = task_resp.data[0]["location"] if task_resp.data else "Unknown Location"
+            
+    # 3. Generate a dynamic ID and prep the evidence list for JSONB insertion
+    new_report_id = f"REP-{str(uuid.uuid4())[:8].upper()}"
+    evidence_data = [image.model_dump() for image in report.evidence]
+    
+    # 4. Insert the new historical record into the past_reports table
+    new_history = {
+        "report_id": new_report_id,
+        "task_id": report.task_id,
+        "restaurant": restaurant_name,
+        "location": location_name,
+        "date_completed": datetime.now().strftime("%Y-%m-%d"),
+        "observations": report.final_observations, 
+        "ai_flagged_issues": report.ai_flagged_issues,
+        "evidence": evidence_data 
+    }
+    
+    supabase.table("past_reports").insert(new_history).execute()

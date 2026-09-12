@@ -1,0 +1,5 @@
+import { useState } from "react"
+import { Link } from "react-router-dom"
+
+function RaiseComplaint() { const [submitted, setSubmitted] = useState(false); return <section className="complaint-form-page"><div className="establishment-top-nav"><Link className="back-link" to="/civilian">Home</Link></div><div className="page-header workflow-page-header"><div><h1>Raise a Food-Safety Complaint</h1><p>Share the location, concern, and evidence for officer screening.</p></div></div><form className="complaint-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true) }}><label>Restaurant<input required placeholder="Restaurant name" /></label><label>Location<input required placeholder="City or address" /></label><label>Description<textarea required rows="5" placeholder="Describe the food-safety concern" /></label><label>Photo/evidence<input type="file" accept="image/*" /></label><button className="primary-action" type="submit">Submit complaint</button>{submitted && <p className="form-success">Complaint submitted for review.</p>}</form></section> }
+export default RaiseComplaint

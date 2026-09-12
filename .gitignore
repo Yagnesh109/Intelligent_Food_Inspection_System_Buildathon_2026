@@ -1,0 +1,41 @@
+# Workspace build output
+.dist/
+
+# Dependencies (Node)
+node_modules/
+frontend/node_modules/
+
+# Dependencies (Python)
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Vite production output
+frontend/dist/
+frontend/dist-ssr/
+
+# Local environment files
+*.local
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.sw?

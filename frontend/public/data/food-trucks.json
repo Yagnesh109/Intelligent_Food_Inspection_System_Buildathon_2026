@@ -1,0 +1,20 @@
+[
+  {
+    "id": "rolling-spice",
+    "name": "Rolling Spice",
+    "location": "Nashik",
+    "riskLevel": "Medium",
+    "riskScore": 47,
+    "lastInspection": "25 Aug 2026",
+    "violations": 2,
+    "compliance": 83,
+    "pendingInspections": 0,
+    "reinspectionStatus": "Not required",
+    "riskReason": "Mobile water storage and waste handling need routine monitoring.",
+    "inspections": [{ "date": "25 Aug 2026", "score": 83, "result": "Pass" }],
+    "violationDetails": ["Waste bin uncovered"],
+    "correctiveActions": ["Replace waste-bin lid"],
+    "complianceHistory": [76, 79, 81, 83],
+    "photos": ["Mobile kitchen", "Waste station"]
+  }
+]

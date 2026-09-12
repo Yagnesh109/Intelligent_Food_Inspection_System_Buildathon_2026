@@ -1,0 +1,52 @@
+[
+  {
+    "id": "USR-001",
+    "name": "Amit Sharma",
+    "email": "amit.sharma@foodsafety.local",
+    "role": "Inspector",
+    "assignedArea": "Nashik",
+    "status": "Active",
+    "lastActive": "Today",
+    "permissions": ["View establishments", "Conduct inspections", "Create violations", "Verify corrective actions"],
+    "assignedEstablishments": ["Spice Garden", "Green Bites"],
+    "assignedInspections": ["INS-001", "INS-003"]
+  },
+  {
+    "id": "USR-002",
+    "name": "Priya Patil",
+    "email": "priya.patil@foodsafety.local",
+    "role": "Inspection Manager",
+    "assignedArea": "All regions",
+    "status": "Active",
+    "lastActive": "Yesterday",
+    "permissions": ["Manage inspections", "Assign inspectors", "Review violations", "View analytics"],
+    "assignedEstablishments": ["Food Hub", "Green Bites"],
+    "assignedInspections": ["INS-002"]
+  },
+  {
+    "id": "USR-003",
+    "name": "Rahul Joshi",
+    "email": "rahul.joshi@foodsafety.local",
+    "role": "Establishment Manager",
+    "assignedArea": "Spice Garden",
+    "status": "Active",
+    "lastActive": "Today",
+    "permissions": ["View own establishment", "Submit evidence", "Review corrective actions"],
+    "assignedEstablishments": ["Spice Garden"],
+    "assignedInspections": [],
+    "accountNote": "Manages establishment submissions and corrective-action proof."
+  },
+  {
+    "id": "USR-004",
+    "name": "Neha Kulkarni",
+    "email": "neha.kulkarni@foodsafety.local",
+    "role": "Administrator",
+    "assignedArea": "All regions",
+    "status": "Inactive",
+    "lastActive": "18 Aug 2026",
+    "permissions": ["Manage users", "Manage roles", "Manage all records", "Configure system"],
+    "assignedEstablishments": [],
+    "assignedInspections": [],
+    "accountNote": "Account is temporarily deactivated."
+  }
+]

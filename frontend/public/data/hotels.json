@@ -1,0 +1,20 @@
+[
+  {
+    "id": "grand-pavilion",
+    "name": "Grand Pavilion Hotel",
+    "location": "Pune",
+    "riskLevel": "Medium",
+    "riskScore": 55,
+    "lastInspection": "02 Sep 2026",
+    "violations": 2,
+    "compliance": 84,
+    "pendingInspections": 0,
+    "reinspectionStatus": "Not required",
+    "riskReason": "Two minor kitchen process gaps need monitoring.",
+    "inspections": [{ "date": "02 Sep 2026", "score": 84, "result": "Pass" }],
+    "violationDetails": ["Incomplete temperature log"],
+    "correctiveActions": ["Complete daily temperature logs"],
+    "complianceHistory": [78, 80, 82, 84],
+    "photos": ["Hotel kitchen", "Cold room"]
+  }
+]
