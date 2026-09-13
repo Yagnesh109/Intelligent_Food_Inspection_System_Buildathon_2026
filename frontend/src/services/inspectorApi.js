@@ -22,6 +22,11 @@ export async function getAssignedTasks(inspectorId = DEFAULT_INSPECTOR_ID, statu
   return response.data;
 }
 
+export async function getAssignedInspections(inspectorId = DEFAULT_INSPECTOR_ID) {
+  const response = await api.get('/api/inspections', { params: { inspector_id: inspectorId } });
+  return response.data;
+}
+
 /**
  * Fetch past inspections history for the inspector.
  * GET /api/inspector/past-inspections?inspector_id={id}

@@ -1,5 +1,6 @@
 import os
 import uuid
+import logging
 from google import genai
 from dotenv import load_dotenv
 from datetime import datetime
@@ -8,6 +9,12 @@ from .schemas import AssignedTask, TaskStatus
 from .schemas import PastInspection, EvidenceImage
 from .schemas import InspectorProfile
 from .schemas import SubmitReportRequest
+
+logger = logging.getLogger(__name__)
+
+
+class SupabaseConfigurationError(RuntimeError):
+    """Raised when a database-backed service cannot access Supabase."""
 
 # Load environment variables from the .env file
 load_dotenv()
@@ -21,13 +28,43 @@ supabase_url = raw_url.strip().strip('"').strip("'").replace("/rest/v1/", "").re
 raw_key = os.getenv("SUPABASE_KEY", "")
 supabase_key = raw_key.strip().strip('"').strip("'")
 
-supabase: Client = create_client(supabase_url, supabase_key)
+def _create_supabase_client() -> Client | None:
+    if (
+        not supabase_url
+        or not supabase_key
+        or "your-project-id" in supabase_url
+        or supabase_key == "your_supabase_secret_key_here"
+    ):
+        logger.warning(
+            "Supabase is not configured. Add valid SUPABASE_URL and SUPABASE_KEY "
+            "to backend/.env before using database-backed inspector endpoints."
+        )
+        return None
+
+    try:
+        return create_client(supabase_url, supabase_key)
+    except Exception as exc:
+        logger.warning("Supabase configuration is invalid: %s", exc)
+        return None
+
+
+supabase: Client | None = _create_supabase_client()
+
+
+def _require_supabase() -> Client:
+    if supabase is None:
+        raise SupabaseConfigurationError(
+            "Supabase is not configured. Set valid SUPABASE_URL and SUPABASE_KEY "
+            "in backend/.env."
+        )
+    return supabase
 # -------------------------------------------
 
 
 def fetch_assigned_tasks(inspector_id: str, status_filter: TaskStatus | None = None):
+    client = _require_supabase()
     # 1. Query the 'tasks' table for this inspector
-    query = supabase.table("tasks").select("*").eq("inspector_id", inspector_id)
+    query = client.table("tasks").select("*").eq("inspector_id", inspector_id)
     
     # 2. Apply status filter if provided
     if status_filter:
@@ -42,8 +79,9 @@ def fetch_assigned_tasks(inspector_id: str, status_filter: TaskStatus | None = N
 # --- Past Inspections ---
 
 def fetch_past_inspections(inspector_id: str):
+    client = _require_supabase()
     # Fetching all reports to populate the history view from the DB
-    response = supabase.table("past_reports").select("*").execute()
+    response = client.table("past_reports").select("*").execute()
     
     # Supabase automatically parses the JSONB evidence array into a Python list of dicts,
     # which Pydantic flawlessly maps to the EvidenceImage schema.
@@ -53,8 +91,9 @@ def fetch_past_inspections(inspector_id: str):
 # --- Profile ---
 
 def fetch_inspector_profile(inspector_id: str):
+    client = _require_supabase()
     # Fetch profile from the 'inspectors' table
-    response = supabase.table("inspectors").select("*").eq("inspector_id", inspector_id).execute()
+    response = client.table("inspectors").select("*").eq("inspector_id", inspector_id).execute()
     
     if response.data:
         return InspectorProfile(**response.data[0])
@@ -118,11 +157,12 @@ def ai_refine_text(raw_text: str) -> str:
         return f"**Standardized Observation:**\n{raw_text.capitalize()}"
 
 def process_report_submission(report: SubmitReportRequest, inspector_id: str):
+    client = _require_supabase()
     # 1. Update the task status to COMPLETED in the database
-    supabase.table("tasks").update({"status": TaskStatus.COMPLETED.value}).eq("task_id", report.task_id).execute()
+    client.table("tasks").update({"status": TaskStatus.COMPLETED.value}).eq("task_id", report.task_id).execute()
             
     # 2. Fetch the restaurant and location details from the task to attach to the report
-    task_resp = supabase.table("tasks").select("restaurant, location").eq("task_id", report.task_id).execute()
+    task_resp = client.table("tasks").select("restaurant, location").eq("task_id", report.task_id).execute()
     restaurant_name = task_resp.data[0]["restaurant"] if task_resp.data else "Unknown Restaurant"
     location_name = task_resp.data[0]["location"] if task_resp.data else "Unknown Location"
             
@@ -142,4 +182,4 @@ def process_report_submission(report: SubmitReportRequest, inspector_id: str):
         "evidence": evidence_data 
     }
     
-    supabase.table("past_reports").insert(new_history).execute()
+    client.table("past_reports").insert(new_history).execute()

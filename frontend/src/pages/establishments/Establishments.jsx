@@ -5,14 +5,13 @@ import {
 	Hospital,
 	School,
 	Store,
-	Truck,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { establishmentCategories } from "../../data/establishmentCategories";
 
 const establishmentTypes = establishmentCategories.map((category, index) => ({
 	...category,
-	icon: [Store, Building2, CakeSlice, Coffee, School, Hospital, Truck][index],
+	icon: [Store, Building2, CakeSlice, Coffee, School, Hospital][index],
 }));
 
 function Establishments() {

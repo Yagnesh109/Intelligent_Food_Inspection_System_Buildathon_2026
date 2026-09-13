@@ -111,3 +111,65 @@ SUPABASE_KEY=your_supabase_secret_key_here
 4. Run the Development Server
 uvicorn main:app --reload
 The API will be live at http://127.0.0.1:8000, with interactive documentation available at http://127.0.0.1:8000/docs.
+
+## 🔐 Authentication Setup
+
+1. Create the `app_users`, `complaints`, and `restaurant_directory` tables in the Supabase project.
+2. Keep the server-side `SUPABASE_KEY` only in `backend/.env`; do not expose it in frontend code.
+3. Import the restaurant CSV into `restaurant_directory`.
+4. Start the backend and frontend. Use `/signup` to create an account, then `/signin` to enter the workspace.
+
+The API stores a PBKDF2 password hash in `app_users.password_hash`, never the plaintext password. Admin is intentionally excluded from signup. In production, restrict privileged account creation to an administrator or invitation workflow.
+
+Authentication endpoints:
+
+* `POST /api/auth/signup` — `{ "username", "password", "role" }`
+* `POST /api/auth/signin` — `{ "username", "password" }`; the account role is loaded from the unique username.
+
+### Civilian Complaints
+
+1. In Supabase **Table Editor**, ensure `restaurant_directory` has the original CSV columns plus `category` (text) and `complaints` (integer, default `0`).
+2. Run `python import_restaurants.py` from `backend/` to upload the CSV, randomly assign the six categories, and initialize complaint counts.
+3. Civilian users can search the imported restaurant table and review all directory fields.
+4. The complaint context and up to five image files are saved with the restaurant snapshot, authenticated user ID, username, and generated `CMP-XXXXXXXX` complaint ID.
+5. `/my-complaints` loads only records belonging to the signed-in user.
+
+Complaint endpoints:
+
+* `POST /api/complaints` — Create a civilian complaint.
+* `GET /api/complaints?user_id=CIV-XXXXXXXX` — Load the signed-in user complaint history.
+
+Restaurant directory endpoint:
+
+* `GET /api/restaurants?search=Le%20pe` — Search restaurant names stored in Supabase.
+* `GET /api/restaurants?category=hotels&page=1&limit=20` — Load a category page.
+
+Complaint submission increments the selected restaurant's `complaints` column.
+
+### Manager Inspections
+
+Create an `inspections` table in Supabase **Table Editor** with these columns:
+
+* `inspection_id` text, unique
+* `restaurant_data` jsonb
+* `complaint_id` text, nullable
+* `checklist` jsonb
+* `inspector_ids` jsonb
+* `scheduled_date` date or text
+* `scheduled_time` time or text
+* `status` text, default `scheduled`
+* `created_at` timestamptz, default `now()`
+
+The manager **Inspections** tab combines creation and running inspections. Complaint **Take inspection** opens the create form with the restaurant and complaint prefilled.
+
+If the table already exists but is missing columns, run this once in Supabase SQL Editor:
+
+```sql
+alter table public.inspections add column if not exists restaurant_data jsonb;
+alter table public.inspections add column if not exists complaint_id text;
+alter table public.inspections add column if not exists checklist jsonb not null default '[]'::jsonb;
+alter table public.inspections add column if not exists inspector_ids jsonb not null default '[]'::jsonb;
+alter table public.inspections add column if not exists scheduled_time text;
+alter table public.inspections add column if not exists status text not null default 'scheduled';
+alter table public.inspections add column if not exists created_at timestamptz not null default now();
+```

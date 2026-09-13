@@ -1,0 +1,18 @@
+.role-profile-page { max-width: 980px; margin: 0 auto; }
+.role-profile-grid { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr); gap: 18px; }
+.role-profile-identity { display: flex; flex-direction: column; align-items: center; min-height: 270px; padding: 28px 20px; text-align: center; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; }
+.role-profile-avatar { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin: 8px 0 18px; color: #c2410c; background: #fff7ed; border-radius: 50%; }
+.role-profile-identity h2 { margin: 0; color: #172033; font-size: 20px; overflow-wrap: anywhere; }
+.role-profile-role { margin-top: 7px; padding: 5px 9px; color: #c2410c; background: #fff7ed; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.role-profile-verified { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; color: #047857; font-size: 11px; font-weight: 700; }
+.role-profile-details { align-self: start; }
+.role-profile-detail { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 0; border-bottom: 1px solid #eef0f3; }
+.role-profile-detail:last-child { border-bottom: 0; }
+.role-profile-detail span { color: #64748b; font-size: 12px; }
+.role-profile-detail strong { color: #172033; font-size: 13px; overflow-wrap: anywhere; text-align: right; }
+.role-profile-status { color: #047857 !important; }
+
+@media (max-width: 650px) {
+  .role-profile-grid { grid-template-columns: 1fr; }
+  .role-profile-identity { min-height: 220px; }
+}

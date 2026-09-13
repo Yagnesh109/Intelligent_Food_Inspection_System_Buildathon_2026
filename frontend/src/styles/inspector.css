@@ -648,6 +648,33 @@
 }
 
 /* --- Profile Styles --- */
+.active-inspection-checklist {
+  margin: 0 0 20px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.active-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.active-section-heading h2 { margin: 0 0 5px; color: #111827; font-size: 17px; }
+.active-section-heading p { margin: 0; color: #64748b; font-size: 12px; }
+.active-section-heading > span { color: #047857; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.active-checklist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.active-checklist-item { display: flex; align-items: center; gap: 9px; padding: 11px; color: #475569; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 7px; font-size: 12px; cursor: pointer; }
+.active-checklist-item--complete { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
+
+@media (max-width: 600px) {
+  .active-checklist-grid { grid-template-columns: 1fr; }
+}
+
 .profile-container {
   display: grid;
   grid-template-columns: 320px 1fr;

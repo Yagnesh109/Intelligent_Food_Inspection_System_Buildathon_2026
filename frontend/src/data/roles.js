@@ -1,4 +1,4 @@
-import { LayoutDashboard, Building2, ClipboardCheck, AlertTriangle, ShieldAlert, ScanSearch, BarChart3, MessageSquare, CheckSquare, Users, Settings, Megaphone, CalendarPlus, UserRoundCheck, FileWarning, RefreshCw, MapPin, ClipboardList, ClipboardPenLine } from "lucide-react"
+import { LayoutDashboard, Building2, ClipboardCheck, AlertTriangle, ShieldAlert, ScanSearch, BarChart3, MessageSquare, CheckSquare, Users, Settings, Megaphone, CalendarPlus, UserRoundCheck, FileWarning, RefreshCw, ClipboardList, ClipboardPenLine } from "lucide-react"
 
 export const roleOptions = [
   { value: "admin", label: "Administrator", displayName: "Admin User" },
@@ -13,10 +13,10 @@ const common = [
 ]
 
 export const roleMenuItems = {
-  admin: [...common, { label: "Inspections", icon: ClipboardCheck, path: "/inspections" }, { label: "Violations", icon: AlertTriangle, path: "/violations" }, { label: "Risk Analysis", icon: ShieldAlert, path: "/risk-analysis" }, { label: "AI Detection", icon: ScanSearch, path: "/ai-detection" }, { label: "Corrective Actions", icon: CheckSquare, path: "/corrective-actions" }, { label: "Analytics", icon: BarChart3, path: "/analytics" }, { label: "AI Assistant", icon: MessageSquare, path: "/assistant" }],
-  manager: [...common, { label: "Complaints", icon: Megaphone, path: "/complaints" }, { label: "Inspection Requests", icon: ClipboardList, path: "/inspection-requests" }, { label: "Inspection Planning", icon: CalendarPlus, path: "/inspection-planning" }, { label: "Assign Inspector", icon: UserRoundCheck, path: "/assign-inspector" }, { label: "Violations", icon: AlertTriangle, path: "/violations" }, { label: "Risk Analysis", icon: ShieldAlert, path: "/risk-analysis" }, { label: "Corrective Actions", icon: CheckSquare, path: "/corrective-actions" }, { label: "Analytics", icon: BarChart3, path: "/analytics" }],
+  admin: [{ ...common[0], path: "/admin" }, ...common.slice(1), { label: "Inspections", icon: ClipboardCheck, path: "/inspections" }, { label: "Violations", icon: AlertTriangle, path: "/violations" }, { label: "Risk Analysis", icon: ShieldAlert, path: "/risk-analysis" }, { label: "AI Detection", icon: ScanSearch, path: "/ai-detection" }, { label: "Corrective Actions", icon: CheckSquare, path: "/corrective-actions" }, { label: "Analytics", icon: BarChart3, path: "/analytics" }, { label: "AI Assistant", icon: MessageSquare, path: "/assistant" }],
+  manager: [{ ...common[0], path: "/manager" }, ...common.slice(1), { label: "Complaints", icon: Megaphone, path: "/complaints" }, { label: "Inspections", icon: ClipboardCheck, path: "/inspections" }, { label: "Corrective Actions", icon: CheckSquare, path: "/corrective-actions" }],
   inspector: [...common, { label: "Complaints", icon: Megaphone, path: "/complaints" }, { label: "My Inspections", icon: ClipboardCheck, path: "/my-inspections" }, { label: "Create Inspection", icon: CalendarPlus, path: "/inspections/new" }, { label: "Conduct Inspection", icon: ClipboardPenLine, path: "/conduct-inspection" }, { label: "AI Detection", icon: ScanSearch, path: "/ai-detection" }, { label: "Record Violations", icon: FileWarning, path: "/violations" }, { label: "Upload Evidence", icon: FileWarning, path: "/upload-evidence" }, { label: "Re-inspections", icon: RefreshCw, path: "/re-inspections" }],
-  civilian: [{ label: "Home", icon: LayoutDashboard, path: "/civilian" }, { label: "Nearby Restaurants", icon: MapPin, path: "/nearby-restaurants" }, { label: "Raise Complaint", icon: Megaphone, path: "/raise-complaint" }, { label: "My Complaints", icon: ClipboardList, path: "/my-complaints" }, { label: "Profile", icon: Users, path: "/profile" }],
+  civilian: [{ label: "Raise Complaint", icon: Megaphone, path: "/raise-complaint" }, { label: "My Complaints", icon: ClipboardList, path: "/my-complaints" }, { label: "Profile", icon: Users, path: "/civilian/profile" }],
 }
 
 export const systemMenuItems = [

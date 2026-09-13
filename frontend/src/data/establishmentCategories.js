@@ -5,7 +5,6 @@ export const establishmentCategories = [
   { title: "Cafés", slug: "cafes" },
   { title: "School/college cafeterias", slug: "school-college-cafeterias" },
   { title: "Hospital kitchens", slug: "hospital-kitchens" },
-  { title: "Food trucks", slug: "food-trucks" },
 ]
 
 export function getCategoryTitle(slug) {

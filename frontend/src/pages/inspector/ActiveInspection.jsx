@@ -20,6 +20,7 @@ import {
   refineText, 
   submitReport 
 } from '../../services/inspectorApi';
+import api from '../../services/api';
 import '../../styles/inspector.css';
 
 function ActiveInspection() {
@@ -35,6 +36,8 @@ function ActiveInspection() {
   const [isDragging, setIsDragging] = useState(false);
   const [issues, setIssues] = useState([]);
   const [newIssueInput, setNewIssueInput] = useState('');
+  const [inspectionChecklist, setInspectionChecklist] = useState([]);
+  const [completedChecklist, setCompletedChecklist] = useState([]);
 
   // Task selection list
   const [assignedTasks, setAssignedTasks] = useState([]);
@@ -73,6 +76,22 @@ function ActiveInspection() {
     }
     loadTasks();
   }, [urlTaskId]);
+
+  useEffect(() => {
+    const selectedTask = assignedTasks.find((task) => task.task_id === taskId);
+    if (selectedTask?.checklist?.length) {
+      setInspectionChecklist(selectedTask.checklist);
+      setCompletedChecklist([]);
+    }
+    if (taskId && taskId.startsWith('INSP-')) {
+      api.get(`/api/inspections/${encodeURIComponent(taskId)}`)
+        .then((response) => {
+          setInspectionChecklist(response.data.checklist || []);
+          setCompletedChecklist([]);
+        })
+        .catch(() => setInspectionChecklist(selectedTask?.checklist || []));
+    }
+  }, [assignedTasks, taskId]);
 
   // Handle "Refine with AI"
   const handleRefineWithAI = async () => {
@@ -226,6 +245,9 @@ function ActiveInspection() {
   };
 
   const selectedTaskObj = assignedTasks.find((t) => t.task_id === taskId);
+  const toggleChecklistItem = (item) => {
+    setCompletedChecklist((current) => current.includes(item) ? current.filter((value) => value !== item) : [...current, item]);
+  };
 
   return (
     <div className="inspector-page">
@@ -277,6 +299,26 @@ function ActiveInspection() {
             Dismiss
           </button>
         </div>
+      )}
+
+      {inspectionChecklist.length > 0 && (
+        <section className="active-inspection-checklist">
+          <div className="active-section-heading">
+            <div>
+              <h2>Inspection checklist</h2>
+              <p>Complete the checklist added by the manager before submitting your report.</p>
+            </div>
+            <span>{completedChecklist.length}/{inspectionChecklist.length} complete</span>
+          </div>
+          <div className="active-checklist-grid">
+            {inspectionChecklist.map((item) => (
+              <label key={item} className={completedChecklist.includes(item) ? 'active-checklist-item active-checklist-item--complete' : 'active-checklist-item'}>
+                <input type="checkbox" checked={completedChecklist.includes(item)} onChange={() => toggleChecklistItem(item)} />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+        </section>
       )}
 
       <div className="inspection-form-card">

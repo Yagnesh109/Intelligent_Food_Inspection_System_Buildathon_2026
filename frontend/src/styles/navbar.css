@@ -119,6 +119,24 @@
   cursor: pointer;
 }
 
+.navbar-profile-icon {
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.navbar-profile-icon:hover {
+  color: #c2410c;
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
 .user-avatar {
   width: 38px;
   height: 38px;

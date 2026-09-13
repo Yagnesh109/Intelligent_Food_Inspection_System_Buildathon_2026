@@ -14,12 +14,15 @@ import {
   Loader2
 } from 'lucide-react';
 import { getAssignedTasks } from '../../services/inspectorApi';
+import { getAssignedInspections } from '../../services/inspectorApi';
+import { useAuth } from '../../context/AuthContext';
 import '../../styles/inspector.css';
 
-const STATUS_OPTIONS = ['All', 'Pending', 'In Progress', 'Completed'];
+const STATUS_OPTIONS = ['All', 'Scheduled', 'Pending', 'In Progress', 'Completed'];
 
 function AssignedInspections() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [tasks, setTasks] = useState([]);
   const [statusFilter, setStatusFilter] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
@@ -30,15 +33,31 @@ function AssignedInspections() {
     setLoading(true);
     setError(null);
     try {
-      const data = await getAssignedTasks('INS-409', status);
-      setTasks(data.tasks || []);
+      const inspectorId = user?.user_id || 'INS-409';
+      const [taskData, inspectionData] = await Promise.all([
+        getAssignedTasks(inspectorId, status === 'Scheduled' ? null : status),
+        getAssignedInspections(inspectorId),
+      ]);
+      const scheduledTasks = (inspectionData || []).map((inspection) => ({
+        task_id: inspection.inspection_id,
+        restaurant: inspection.restaurant_data?.["Restaurant Name"] || inspection.restaurant,
+        location: inspection.restaurant_data?.Address || inspection.location,
+        zone: inspection.restaurant_data?.category || inspection.zone || "General",
+        objective: inspection.checklist?.join(", ") || inspection.objective || "Complete inspection checklist",
+        checklist: inspection.checklist || [],
+        status: inspection.status,
+        assigned_date: inspection.scheduled_date,
+        inspector_id: inspectorId,
+      }));
+      const filteredScheduled = status && status !== 'All' ? scheduledTasks.filter((item) => item.status === status) : scheduledTasks;
+      setTasks([...(taskData.tasks || []), ...filteredScheduled]);
     } catch (err) {
       console.error('Failed to fetch assigned tasks:', err);
       setError(err.response?.data?.detail || err.message || 'Failed to load assigned tasks.');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [user?.user_id]);
 
   useEffect(() => {
     fetchTasks(statusFilter);
@@ -89,7 +108,7 @@ function AssignedInspections() {
           <p>Review your assigned inspection audits and initiate on-site safety assessments.</p>
         </div>
         <div className="inspector-badge-pill">
-          Inspector ID: <strong>INS-409</strong>
+          Inspector ID: <strong>{user?.user_id || 'INS-409'}</strong>
         </div>
       </div>
 

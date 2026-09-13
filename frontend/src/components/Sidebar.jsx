@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   ClipboardList,
   FileEdit,
@@ -7,7 +7,10 @@ import {
   User,
   ShieldCheck,
   X,
+  LogOut,
 } from "lucide-react";
+import { roleMenuItems } from "../data/roles";
+import { useAuth } from "../context/AuthContext";
 import "../styles/sidebar.css";
 
 const menuItems = [
@@ -34,17 +37,34 @@ const menuItems = [
 ];
 
 function Sidebar({ isOpen, onClose }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+  const isCivilian = location.pathname.startsWith("/civilian") || [
+    "/raise-complaint",
+    "/my-complaints",
+  ].includes(location.pathname);
+  const role = user?.role || (isCivilian ? "civilian" : location.pathname.startsWith("/admin") ? "admin" : location.pathname.startsWith("/manager") ? "manager" : "inspector");
+  const navigationItems = role === "inspector" ? menuItems : roleMenuItems[role];
+  const portalLabel = role === "civilian" ? "Civilian Portal" : role === "admin" ? "Admin Console" : role === "manager" ? "Manager Workspace" : "Inspector Module";
+
+  const handleLogout = () => {
+    logout();
+    onClose();
+    navigate("/signin", { replace: true });
+  };
+
   return (
     <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
       <div className="sidebar-header">
         <div className="brand">
-          <div className="brand-icon" style={{ background: '#ecfdf5', color: '#059669' }}>
+          <div className="brand-icon" style={{ background: isCivilian ? '#fff7ed' : '#ecfdf5', color: isCivilian ? '#c2410c' : '#059669' }}>
             <ShieldCheck size={22} />
           </div>
           <div className="brand-text">
             <h2>NirmalAhar</h2>
-            <span style={{ fontSize: 11, color: '#059669', fontWeight: 600 }}>
-              Inspector Module
+            <span style={{ fontSize: 11, color: isCivilian ? '#c2410c' : '#059669', fontWeight: 600 }}>
+              {portalLabel}
             </span>
           </div>
         </div>
@@ -54,10 +74,10 @@ function Sidebar({ isOpen, onClose }) {
         </button>
       </div>
 
-      <div className="sidebar-section-title">INSPECTION WORKFLOW</div>
+      <div className="sidebar-section-title">{isCivilian ? "PUBLIC FOOD SAFETY" : "INSPECTION WORKFLOW"}</div>
 
       <nav className="sidebar-menu">
-        {menuItems.map((item) => {
+        {navigationItems.map((item) => {
           const Icon = item.icon;
 
           return (
@@ -77,21 +97,10 @@ function Sidebar({ isOpen, onClose }) {
       </nav>
 
       <div className="sidebar-bottom">
-        <div style={{
-          padding: '12px',
-          background: '#f8fafc',
-          borderRadius: 8,
-          border: '1px solid #e2e8f0',
-          fontSize: 12
-        }}>
-          <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: 2 }}>
-            Inspector INS-409
-          </div>
-          <div style={{ color: '#059669', fontWeight: 600, fontSize: 11, display: 'flex', alignItems: 'center', gap: 5 }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981' }}></span>
-            Active - On Duty
-          </div>
-        </div>
+        <button className="logout-button" type="button" onClick={handleLogout}>
+          <LogOut size={17} />
+          <span>Log out</span>
+        </button>
       </div>
     </aside>
   );
