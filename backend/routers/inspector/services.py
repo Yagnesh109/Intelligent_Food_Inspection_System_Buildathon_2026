@@ -158,20 +158,20 @@ def ai_refine_text(raw_text: str) -> str:
 
 def process_report_submission(report: SubmitReportRequest, inspector_id: str):
     client = _require_supabase()
-    # 1. Update the task status to COMPLETED in the tasks table
+    # 1. Update the task status to COMPLETED strictly via update (not insert)
     try:
-        client.table("tasks").update({"status": TaskStatus.COMPLETED.value}).eq("task_id", report.task_id).execute()
+        client.table("tasks").update({"status": "Completed"}).eq("task_id", report.task_id).execute()
     except Exception as exc:
-        logger.warning("Could not update task status: %s", exc)
+        logger.warning("Could not update task status in tasks table: %s", exc)
             
-    # 2. Update status in the inspections table
+    # 2. Update status in the inspections table strictly via update (not insert)
     complaint_id = None
     try:
         insp_resp = client.table("inspections").update({"status": "Completed"}).eq("inspection_id", report.task_id).execute()
         if insp_resp.data:
             complaint_id = insp_resp.data[0].get("complaint_id")
     except Exception as exc:
-        logger.warning("Could not update inspection status: %s", exc)
+        logger.warning("Could not update inspection status in inspections table: %s", exc)
 
     # 3. If there is a linked complaint_id, update complaint status to resolved
     if complaint_id:

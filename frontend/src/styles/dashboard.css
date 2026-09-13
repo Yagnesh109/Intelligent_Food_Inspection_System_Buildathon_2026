@@ -3746,8 +3746,47 @@
 .complaint-form-actions > span { display: inline-flex; align-items: center; gap: 6px; color: #64748b; font-size: 11px; }
 .complaint-form-actions .primary-action { display: inline-flex; align-items: center; gap: 7px; color: #ffffff; background: #c2410c; border-color: #c2410c; }
 .form-error { margin: 18px 0 0; padding: 10px 12px; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 7px; font-size: 12px; }
-.form-success { display: flex; align-items: center; gap: 7px; margin: 18px 0 0; padding: 10px 12px; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 7px; font-size: 12px; }
+.form-success { display: flex; align-items: flex-start; gap: 9px; margin: 18px 0 0; padding: 14px 16px; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; font-size: 13px; line-height: 1.5; }
+.form-success strong { display: block; margin-bottom: 3px; font-size: 14px; }
+
+/* Civilian Report Input Mode Tabs */
+.complaint-mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 20px; }
+.complaint-mode-tab { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 9px; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+.complaint-mode-tab:hover { background: #f1f5f9; border-color: #cbd5e1; color: #1e293b; }
+.complaint-mode-tab--active { background: #fff7ed; border-color: #ea580c; color: #c2410c; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.12); }
+
+/* Voice Recorder UI */
+.voice-recorder-card { padding: 24px; background: #fafafa; border: 1px dashed #cbd5e1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.voice-record-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 9999px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; transition: all 0.2s ease; }
+.voice-record-btn--idle { background: #ea580c; color: #ffffff; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25); }
+.voice-record-btn--idle:hover { background: #c2410c; transform: translateY(-1px); }
+.voice-record-btn--recording { background: #ef4444; color: #ffffff; animation: pulse 1.5s infinite; }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.recording-timer { font-family: monospace; font-size: 18px; font-weight: 700; color: #ef4444; display: flex; align-items: center; gap: 6px; }
+.recording-pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; animation: blink 1s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.audio-preview-card { width: 100%; max-width: 480px; padding: 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
+.audio-preview-card audio { width: 100%; }
+.audio-discard-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; align-self: flex-end; }
+.audio-discard-btn:hover { background: #fee2e2; }
+
+/* Image Upload UI */
+.image-upload-dropzone { padding: 24px; background: #fffaf5; border: 2px dashed #fdba74; border-radius: 12px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: all 0.2s ease; }
+.image-upload-dropzone:hover { background: #fff7ed; border-color: #ea580c; }
+.image-preview-wrapper { margin-top: 14px; position: relative; max-width: 320px; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; }
+.image-preview-wrapper img { width: 100%; height: auto; display: block; }
+.image-remove-btn { position: absolute; top: 8px; right: 8px; background: rgba(15, 23, 42, 0.7); color: #ffffff; border: none; border-radius: 6px; padding: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.image-remove-btn:hover { background: #ef4444; }
+
 .complaint-history-list { display: grid; gap: 12px; }
+
 .complaint-history-card, .complaint-empty, .complaint-history-error { padding: 20px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; }
 .complaint-history-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .complaint-id { color: #c2410c; font-size: 10px; font-weight: 800; letter-spacing: .05em; }

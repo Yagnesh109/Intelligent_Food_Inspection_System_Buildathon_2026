@@ -61,7 +61,14 @@ function ActiveInspection() {
     async function loadTasks() {
       try {
         const data = await getAssignedTasks(inspectorId);
-        const tasks = data.tasks || [];
+        const rawTasks = data.tasks || [];
+        const seenIds = new Set();
+        const tasks = rawTasks.filter((t) => {
+          const key = t.task_id || t.id;
+          if (!key || seenIds.has(key)) return false;
+          seenIds.add(key);
+          return true;
+        });
         setAssignedTasks(tasks);
 
         // Pre-fill task if passed via URL or fallback to first pending task
@@ -233,6 +240,15 @@ function ActiveInspection() {
 
       const result = await submitReport(reportPayload, inspectorId);
       setSubmitSuccess(result.message || `Report for ${taskId} successfully submitted.`);
+
+      // Update assigned task in-place to Completed using .map() rather than appending a duplicate
+      setAssignedTasks((prevTasks) =>
+        prevTasks.map((task) =>
+          (task.task_id || task.id) === taskId.trim()
+            ? { ...task, status: 'Completed' }
+            : task
+        )
+      );
       
       // Clear or reset fields
       setObservations('');

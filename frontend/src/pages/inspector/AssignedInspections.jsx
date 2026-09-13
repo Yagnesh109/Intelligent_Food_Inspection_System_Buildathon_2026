@@ -50,7 +50,20 @@ function AssignedInspections() {
         inspector_id: inspectorId,
       }));
       const filteredScheduled = status && status !== 'All' ? scheduledTasks.filter((item) => item.status === status) : scheduledTasks;
-      setTasks([...(taskData.tasks || []), ...filteredScheduled]);
+      const combined = [...(taskData.tasks || []), ...filteredScheduled];
+
+      // Defensive deduplication by task_id / id to ensure the UI handles legacy duplicates gracefully
+      const seenTaskIds = new Set();
+      const deduplicatedTasks = combined.filter((item) => {
+        const key = item.task_id || item.id;
+        if (!key || seenTaskIds.has(key)) {
+          return false;
+        }
+        seenTaskIds.add(key);
+        return true;
+      });
+
+      setTasks(deduplicatedTasks);
     } catch (err) {
       console.error('Failed to fetch assigned tasks:', err);
       setError(err.response?.data?.detail || err.message || 'Failed to load assigned tasks.');
@@ -65,6 +78,18 @@ function AssignedInspections() {
 
   const handleStatusChange = (e) => {
     setStatusFilter(e.target.value);
+  };
+
+  // Update task in-place after report submission using .map() instead of pushing duplicates
+  const handleInspectionCompleted = (completedTask) => {
+    const targetId = completedTask.task_id || completedTask.id;
+    setTasks((prevTasks) =>
+      prevTasks.map((t) =>
+        (t.task_id || t.id) === targetId
+          ? { ...t, ...completedTask, status: 'Completed' }
+          : t
+      )
+    );
   };
 
   const handleStartInspection = (task) => {

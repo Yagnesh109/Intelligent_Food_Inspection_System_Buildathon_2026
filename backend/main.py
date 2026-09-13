@@ -6,6 +6,7 @@ from routers.auth import router as auth_router
 from routers.complaints import router as complaints_router
 from routers.restaurants import router as restaurants_router
 from routers.inspections import router as inspections_router
+from routers.civilian import router as civilian_router
 
 app = FastAPI(title="Intelligent Food Inspection API")
 
@@ -22,6 +23,7 @@ app.include_router(auth_router)
 app.include_router(complaints_router)
 app.include_router(restaurants_router)
 app.include_router(inspections_router)
+app.include_router(civilian_router)
 
 @app.get("/")
 def home():

@@ -77,6 +77,13 @@ function CreateInspectionPage() {
 
   const submit = async (event) => {
     event.preventDefault()
+    
+    // Explicit Validation Check
+    if (selectedInspectors.length === 0) {
+      setError("Please assign at least one inspector before scheduling.")
+      return
+    }
+
     setLoading(true)
     setError("")
     setMessage("")
