@@ -9,7 +9,7 @@ import {
   X,
   LogOut,
 } from "lucide-react";
-import { roleMenuItems } from "../data/roles";
+import { roleMenuItems, systemMenuItems } from "../data/roles";
 import { useAuth } from "../context/AuthContext";
 import "../styles/sidebar.css";
 
@@ -40,12 +40,27 @@ function Sidebar({ isOpen, onClose }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const isCivilian = location.pathname.startsWith("/civilian") || [
-    "/raise-complaint",
-    "/my-complaints",
-  ].includes(location.pathname);
-  const role = user?.role || (isCivilian ? "civilian" : location.pathname.startsWith("/admin") ? "admin" : location.pathname.startsWith("/manager") ? "manager" : "inspector");
-  const navigationItems = role === "inspector" ? menuItems : roleMenuItems[role];
+
+  const userRole = user?.role?.toLowerCase();
+  let role = "inspector";
+
+  if (["admin", "manager", "inspector", "civilian"].includes(userRole)) {
+    role = userRole;
+  } else {
+    const path = location.pathname;
+    if (path.startsWith("/admin") || path.startsWith("/users") || path.startsWith("/settings")) {
+      role = "admin";
+    } else if (path.startsWith("/manager") || path.startsWith("/inspection-requests") || path.startsWith("/assign-inspector")) {
+      role = "manager";
+    } else if (path.startsWith("/civilian") || path.startsWith("/raise-complaint") || path.startsWith("/my-complaints")) {
+      role = "civilian";
+    } else {
+      role = "inspector";
+    }
+  }
+
+  const isCivilian = role === "civilian";
+  const navigationItems = roleMenuItems[role] || (role === "inspector" ? menuItems : []);
   const portalLabel = role === "civilian" ? "Civilian Portal" : role === "admin" ? "Admin Console" : role === "manager" ? "Manager Workspace" : "Inspector Module";
 
   const handleLogout = () => {
@@ -94,6 +109,28 @@ function Sidebar({ isOpen, onClose }) {
             </NavLink>
           );
         })}
+
+        {role === "admin" && (
+          <>
+            <div className="sidebar-section-title" style={{ marginTop: 20 }}>SYSTEM MANAGEMENT</div>
+            {systemMenuItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  className={({ isActive }) =>
+                    `sidebar-link ${isActive ? "active" : ""}`
+                  }
+                  onClick={onClose}
+                >
+                  <Icon size={19} />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </>
+        )}
       </nav>
 
       <div className="sidebar-bottom">

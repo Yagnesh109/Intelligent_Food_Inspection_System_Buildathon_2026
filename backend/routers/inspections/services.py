@@ -1,5 +1,8 @@
 import uuid
 import re
+import logging
+
+logger = logging.getLogger(__name__)
 
 from postgrest.exceptions import APIError
 
@@ -45,6 +48,31 @@ def create_inspection(payload: InspectionCreate) -> dict:
             raise
     else:
         raise RuntimeError("The Supabase inspections table schema could not accept the inspection record.")
+    
+    # 1. Also create a record in 'tasks' table for the primary inspector so it shows in assigned tasks
+    task_id = inspection.get("inspection_id")
+    try:
+        task_data = {
+            "task_id": task_id,
+            "inspector_id": inspector_id,
+            "restaurant": restaurant_name,
+            "location": location,
+            "zone": category,
+            "objective": ", ".join(payload.checklist),
+            "status": "Pending",
+            "assigned_date": payload.scheduled_date
+        }
+        client.table("tasks").insert(task_data).execute()
+    except Exception as exc:
+        logger.warning("Could not insert into tasks table: %s", exc)
+
+    # 2. If this inspection was initiated from a civilian complaint, update complaint status
+    if payload.complaint_id:
+        try:
+            client.table("complaints").update({"status": "under inspection"}).eq("complaint_id", payload.complaint_id).execute()
+        except Exception as exc:
+            logger.warning("Could not update complaint status: %s", exc)
+
     return response.data[0]
 
 

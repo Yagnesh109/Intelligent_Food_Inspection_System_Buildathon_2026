@@ -5,7 +5,12 @@ import api from "../services/api"
 import { useAuth } from "../context/AuthContext"
 import "../styles/auth.css"
 
-const destinationFor = (role) => role === "civilian" ? "/my-complaints" : `/${role}`
+const destinationFor = (role) => {
+  if (role === "civilian") return "/civilian"
+  if (role === "inspector") return "/assigned"
+  if (role === "manager") return "/manager"
+  return "/admin"
+}
 
 function SignIn() {
   const { user, login } = useAuth()

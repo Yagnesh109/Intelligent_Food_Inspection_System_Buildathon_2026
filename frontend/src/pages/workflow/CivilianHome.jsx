@@ -1,14 +1,23 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { ArrowUpRight, CircleAlert, MapPin, MessageSquarePlus, Search, ShieldCheck, Star } from "lucide-react"
+import api from "../../services/api"
+import { useAuth } from "../../context/AuthContext"
 
 function CivilianHome() {
+	const { user } = useAuth()
 	const [restaurants, setRestaurants] = useState([])
+	const [userComplaints, setUserComplaints] = useState([])
 	const [search, setSearch] = useState("")
 
 	useEffect(() => {
 		fetch("/data/restaurants.json").then((response) => response.json()).then(setRestaurants)
-	}, [])
+		if (user?.user_id) {
+			api.get("/api/complaints", { params: { user_id: user.user_id } })
+				.then((res) => setUserComplaints(res.data))
+				.catch(() => setUserComplaints([]))
+		}
+	}, [user?.user_id])
 
 	const visibleRestaurants = useMemo(() => restaurants.filter((restaurant) => `${restaurant.name} ${restaurant.location}`.toLowerCase().includes(search.toLowerCase())), [restaurants, search])
 	const averageCompliance = restaurants.length ? Math.round(restaurants.reduce((total, restaurant) => total + restaurant.compliance, 0) / restaurants.length) : 0
@@ -30,7 +39,7 @@ function CivilianHome() {
 		<div className="civilian-stat-grid">
 			<article className="civilian-stat"><div className="civilian-stat-icon civilian-stat-icon--orange"><MapPin size={18} /></div><span>Places listed</span><strong>{restaurants.length}</strong><small>Verified profiles</small></article>
 			<article className="civilian-stat"><div className="civilian-stat-icon civilian-stat-icon--green"><ShieldCheck size={18} /></div><span>Average compliance</span><strong>{averageCompliance}%</strong><small>Across listed establishments</small></article>
-			<article className="civilian-stat"><div className="civilian-stat-icon civilian-stat-icon--blue"><Star size={18} /></div><span>Your reports</span><strong>2</strong><small>Both are being reviewed</small></article>
+			<article className="civilian-stat"><div className="civilian-stat-icon civilian-stat-icon--blue"><Star size={18} /></div><span>Your reports</span><strong>{userComplaints.length}</strong><small><Link to="/my-complaints" style={{ color: "inherit", textDecoration: "underline" }}>View complaint history</Link></small></article>
 		</div>
 
 		<div className="civilian-dashboard-grid">

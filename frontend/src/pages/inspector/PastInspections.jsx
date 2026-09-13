@@ -10,9 +10,12 @@ import {
   X 
 } from 'lucide-react';
 import { getPastInspections } from '../../services/inspectorApi';
+import { useAuth } from '../../context/AuthContext';
 import '../../styles/inspector.css';
 
 function PastInspections() {
+  const { user } = useAuth();
+  const inspectorId = user?.user_id || 'INS-409';
   const [inspections, setInspections] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -23,7 +26,7 @@ function PastInspections() {
     setLoading(true);
     setError(null);
     try {
-      const data = await getPastInspections('INS-409');
+      const data = await getPastInspections(inspectorId);
       setInspections(data.inspections || []);
     } catch (err) {
       console.error('Failed to fetch past inspections:', err);
@@ -31,7 +34,7 @@ function PastInspections() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [inspectorId]);
 
   useEffect(() => {
     fetchInspections();
@@ -57,7 +60,7 @@ function PastInspections() {
           <p>Complete historical archive of submitted inspection reports and AI-refined safety evaluations.</p>
         </div>
         <div className="inspector-badge-pill">
-          Inspector ID: <strong>INS-409</strong>
+          Inspector ID: <strong>{inspectorId}</strong>
         </div>
       </div>
 

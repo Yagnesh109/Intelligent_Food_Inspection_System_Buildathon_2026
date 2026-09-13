@@ -21,9 +21,12 @@ import {
   submitReport 
 } from '../../services/inspectorApi';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import '../../styles/inspector.css';
 
 function ActiveInspection() {
+  const { user } = useAuth();
+  const inspectorId = user?.user_id || 'INS-409';
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
@@ -57,7 +60,7 @@ function ActiveInspection() {
     // Load assigned tasks for the inspector to populate the task selector
     async function loadTasks() {
       try {
-        const data = await getAssignedTasks('INS-409');
+        const data = await getAssignedTasks(inspectorId);
         const tasks = data.tasks || [];
         setAssignedTasks(tasks);
 
@@ -228,7 +231,7 @@ function ActiveInspection() {
         })),
       };
 
-      const result = await submitReport(reportPayload, 'INS-409');
+      const result = await submitReport(reportPayload, inspectorId);
       setSubmitSuccess(result.message || `Report for ${taskId} successfully submitted.`);
       
       // Clear or reset fields
@@ -258,7 +261,7 @@ function ActiveInspection() {
           <p>Record on-site audit notes, refine observations with AI assistance, upload photographic evidence with captions, and submit the final report.</p>
         </div>
         <div className="inspector-badge-pill">
-          Inspector ID: <strong>INS-409</strong>
+          Inspector ID: <strong>{inspectorId}</strong>
         </div>
       </div>
 

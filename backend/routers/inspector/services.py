@@ -158,19 +158,46 @@ def ai_refine_text(raw_text: str) -> str:
 
 def process_report_submission(report: SubmitReportRequest, inspector_id: str):
     client = _require_supabase()
-    # 1. Update the task status to COMPLETED in the database
-    client.table("tasks").update({"status": TaskStatus.COMPLETED.value}).eq("task_id", report.task_id).execute()
+    # 1. Update the task status to COMPLETED in the tasks table
+    try:
+        client.table("tasks").update({"status": TaskStatus.COMPLETED.value}).eq("task_id", report.task_id).execute()
+    except Exception as exc:
+        logger.warning("Could not update task status: %s", exc)
             
-    # 2. Fetch the restaurant and location details from the task to attach to the report
+    # 2. Update status in the inspections table
+    complaint_id = None
+    try:
+        insp_resp = client.table("inspections").update({"status": "Completed"}).eq("inspection_id", report.task_id).execute()
+        if insp_resp.data:
+            complaint_id = insp_resp.data[0].get("complaint_id")
+    except Exception as exc:
+        logger.warning("Could not update inspection status: %s", exc)
+
+    # 3. If there is a linked complaint_id, update complaint status to resolved
+    if complaint_id:
+        try:
+            client.table("complaints").update({"status": "resolved"}).eq("complaint_id", complaint_id).execute()
+        except Exception as exc:
+            logger.warning("Could not update complaint status to resolved: %s", exc)
+
+    # 4. Fetch the restaurant and location details from task or inspection to attach to the report
     task_resp = client.table("tasks").select("restaurant, location").eq("task_id", report.task_id).execute()
-    restaurant_name = task_resp.data[0]["restaurant"] if task_resp.data else "Unknown Restaurant"
-    location_name = task_resp.data[0]["location"] if task_resp.data else "Unknown Location"
+    restaurant_name = "Unknown Restaurant"
+    location_name = "Unknown Location"
+    if task_resp.data:
+        restaurant_name = task_resp.data[0].get("restaurant") or restaurant_name
+        location_name = task_resp.data[0].get("location") or location_name
+    else:
+        insp_resp = client.table("inspections").select("restaurant, location").eq("inspection_id", report.task_id).execute()
+        if insp_resp.data:
+            restaurant_name = insp_resp.data[0].get("restaurant") or restaurant_name
+            location_name = insp_resp.data[0].get("location") or location_name
             
-    # 3. Generate a dynamic ID and prep the evidence list for JSONB insertion
+    # 5. Generate a dynamic ID and prep the evidence list for JSONB insertion
     new_report_id = f"REP-{str(uuid.uuid4())[:8].upper()}"
     evidence_data = [image.model_dump() for image in report.evidence]
     
-    # 4. Insert the new historical record into the past_reports table
+    # 6. Insert the new historical record into the past_reports table
     new_history = {
         "report_id": new_report_id,
         "task_id": report.task_id,

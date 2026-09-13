@@ -1,4 +1,4 @@
-import { LayoutDashboard, Building2, ClipboardCheck, AlertTriangle, ShieldAlert, ScanSearch, BarChart3, MessageSquare, CheckSquare, Users, Settings, Megaphone, CalendarPlus, UserRoundCheck, FileWarning, RefreshCw, ClipboardList, ClipboardPenLine } from "lucide-react"
+import { LayoutDashboard, Building2, ClipboardCheck, BarChart3, CheckSquare, Users, Settings, Megaphone, CalendarPlus, UserRoundCheck, FileWarning, ShieldAlert, RefreshCw, ClipboardList, ClipboardPenLine } from "lucide-react"
 
 export const roleOptions = [
   { value: "admin", label: "Administrator", displayName: "Admin User" },
@@ -7,19 +7,40 @@ export const roleOptions = [
   { value: "civilian", label: "Civilian", displayName: "Civilian User" },
 ]
 
-const common = [
-  { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-  { label: "Establishments", icon: Building2, path: "/establishments" },
-]
-
 export const roleMenuItems = {
-  admin: [{ ...common[0], path: "/admin" }, ...common.slice(1), { label: "Inspections", icon: ClipboardCheck, path: "/inspections" }, { label: "Violations", icon: AlertTriangle, path: "/violations" }, { label: "Risk Analysis", icon: ShieldAlert, path: "/risk-analysis" }, { label: "AI Detection", icon: ScanSearch, path: "/ai-detection" }, { label: "Corrective Actions", icon: CheckSquare, path: "/corrective-actions" }, { label: "Analytics", icon: BarChart3, path: "/analytics" }, { label: "AI Assistant", icon: MessageSquare, path: "/assistant" }],
-  manager: [{ ...common[0], path: "/manager" }, ...common.slice(1), { label: "Complaints", icon: Megaphone, path: "/complaints" }, { label: "Inspections", icon: ClipboardCheck, path: "/inspections" }, { label: "Corrective Actions", icon: CheckSquare, path: "/corrective-actions" }],
-  inspector: [...common, { label: "Complaints", icon: Megaphone, path: "/complaints" }, { label: "My Inspections", icon: ClipboardCheck, path: "/my-inspections" }, { label: "Create Inspection", icon: CalendarPlus, path: "/inspections/new" }, { label: "Conduct Inspection", icon: ClipboardPenLine, path: "/conduct-inspection" }, { label: "AI Detection", icon: ScanSearch, path: "/ai-detection" }, { label: "Record Violations", icon: FileWarning, path: "/violations" }, { label: "Upload Evidence", icon: FileWarning, path: "/upload-evidence" }, { label: "Re-inspections", icon: RefreshCw, path: "/re-inspections" }],
-  civilian: [{ label: "Raise Complaint", icon: Megaphone, path: "/raise-complaint" }, { label: "My Complaints", icon: ClipboardList, path: "/my-complaints" }, { label: "Profile", icon: Users, path: "/civilian/profile" }],
+  admin: [
+    { label: "Dashboard", icon: LayoutDashboard, path: "/admin" },
+    { label: "Establishments", icon: Building2, path: "/establishments" },
+    { label: "Running Inspections", icon: ClipboardCheck, path: "/running-inspections" },
+    { label: "Violations", icon: FileWarning, path: "/violations" },
+    { label: "Risk Analysis", icon: ShieldAlert, path: "/risk-analysis" },
+    { label: "Corrective Actions", icon: CheckSquare, path: "/corrective-actions" },
+    { label: "Analytics", icon: BarChart3, path: "/analytics" },
+  ],
+  manager: [
+    { label: "Dashboard", icon: LayoutDashboard, path: "/manager" },
+    { label: "Establishments", icon: Building2, path: "/establishments" },
+    { label: "Complaints", icon: Megaphone, path: "/complaints" },
+    { label: "Create Inspection", icon: CalendarPlus, path: "/create-inspection" },
+    { label: "Running Inspections", icon: ClipboardCheck, path: "/running-inspections" },
+  ],
+  inspector: [
+    { label: "Assigned Inspections", icon: ClipboardList, path: "/assigned" },
+    { label: "Active Inspection", icon: ClipboardPenLine, path: "/active" },
+    { label: "Past History", icon: RefreshCw, path: "/past" },
+    { label: "Establishments", icon: Building2, path: "/establishments" },
+    { label: "Inspector Profile", icon: Users, path: "/profile" },
+  ],
+  civilian: [
+    { label: "Home", icon: LayoutDashboard, path: "/civilian" },
+    { label: "Raise Complaint", icon: Megaphone, path: "/raise-complaint" },
+    { label: "My Complaints", icon: ClipboardList, path: "/my-complaints" },
+    { label: "Civilian Profile", icon: Users, path: "/civilian/profile" },
+  ],
 }
 
 export const systemMenuItems = [
   { label: "Users", icon: Users, path: "/users" },
   { label: "Settings", icon: Settings, path: "/settings" },
 ]
+
