@@ -1,3 +1,5 @@
+import api from "./api"
+
 function normalizeRestaurant(item) {
   return {
     ...item,
@@ -23,17 +25,15 @@ function normalizeRestaurant(item) {
 }
 
 export async function getEstablishments(category, page = 1, pageSize = 20, search = "") {
-  const params = new URLSearchParams({ category, page: String(page), limit: String(pageSize) })
-  if (search.trim()) params.set("search", search.trim())
-  const response = await fetch(`/api/restaurants?${params.toString()}`)
-  if (!response.ok) throw new Error("Unable to load establishment data.")
-  const result = await response.json()
+  const params = { category, page, limit: pageSize }
+  if (search.trim()) params.search = search.trim()
+  const response = await api.get("/api/restaurants", { params })
+  const result = response.data
   return { ...result, records: result.records.map(normalizeRestaurant) }
 }
 
 export async function getEstablishment(category, id) {
-  const response = await fetch(`/api/restaurants/${encodeURIComponent(id)}`)
-  if (!response.ok) throw new Error("Unable to load establishment data.")
-  const result = await response.json()
+  const response = await api.get(`/api/restaurants/${encodeURIComponent(id)}`)
+  const result = response.data
   return result["Restaurant ID"] ? normalizeRestaurant(result) : null
 }
