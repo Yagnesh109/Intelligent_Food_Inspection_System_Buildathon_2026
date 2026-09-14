@@ -11,6 +11,8 @@ import MyComplaints from "../pages/workflow/MyComplaints";
 import RestaurantDetails from "../pages/workflow/RestaurantDetails";
 import AdminDashboard from "../pages/dashboard/AdminDashboard";
 import ManagerDashboard from "../pages/dashboard/ManagerDashboard";
+import ManagerRAGAssistant from "../pages/manager/ManagerRAGAssistant";
+import PriorityInspectionQueue from "../pages/manager/PriorityInspectionQueue";
 import Establishments from "../pages/establishments/Establishments";
 import EstablishmentList from "../pages/establishments/EstablishmentList";
 import EstablishmentDetails from "../pages/establishments/EstablishmentDetails";
@@ -71,7 +73,10 @@ function AppRoutes() {
         <Route path="/civilian/profile" element={<RoleProfile />} />
         <Route path="/restaurant-details/:id" element={<RestaurantDetails />} />
         <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/ai-assistant" element={<ManagerRAGAssistant />} />
         <Route path="/manager" element={<ManagerDashboard />} />
+        <Route path="/manager/ai-assistant" element={<ManagerRAGAssistant />} />
+        <Route path="/manager/priority-queue" element={<PriorityInspectionQueue />} />
         <Route path="/create-inspection" element={<CreateInspectionPage />} />
         <Route path="/running-inspections" element={<RunningInspectionsPage />} />
         <Route path="/inspections" element={<InspectionsWorkspace />} />

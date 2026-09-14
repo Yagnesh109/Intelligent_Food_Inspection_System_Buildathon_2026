@@ -1,4 +1,4 @@
-import { LayoutDashboard, Building2, ClipboardCheck, BarChart3, CheckSquare, Users, Settings, Megaphone, CalendarPlus, UserRoundCheck, FileWarning, ShieldAlert, RefreshCw, ClipboardList, ClipboardPenLine } from "lucide-react"
+import { LayoutDashboard, Building2, ClipboardCheck, BarChart3, CheckSquare, Users, Settings, Megaphone, CalendarPlus, UserRoundCheck, FileWarning, ShieldAlert, RefreshCw, ClipboardList, ClipboardPenLine, Bot, Flame, Sparkles, AlertTriangle } from "lucide-react"
 
 export const roleOptions = [
   { value: "admin", label: "Administrator", displayName: "Admin User" },
@@ -10,6 +10,7 @@ export const roleOptions = [
 export const roleMenuItems = {
   admin: [
     { label: "Dashboard", icon: LayoutDashboard, path: "/admin" },
+    { label: "AI RAG Assistant", icon: Bot, path: "/admin/ai-assistant" },
     { label: "Establishments", icon: Building2, path: "/establishments" },
     { label: "Running Inspections", icon: ClipboardCheck, path: "/running-inspections" },
     { label: "Violations", icon: FileWarning, path: "/violations" },
@@ -19,6 +20,8 @@ export const roleMenuItems = {
   ],
   manager: [
     { label: "Dashboard", icon: LayoutDashboard, path: "/manager" },
+    { label: "AI RAG Assistant", icon: Bot, path: "/manager/ai-assistant" },
+    { label: "Priority Queue", icon: Flame, path: "/manager/priority-queue" },
     { label: "Establishments", icon: Building2, path: "/establishments" },
     { label: "Complaints", icon: Megaphone, path: "/complaints" },
     { label: "Create Inspection", icon: CalendarPlus, path: "/create-inspection" },
