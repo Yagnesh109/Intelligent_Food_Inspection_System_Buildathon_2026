@@ -1,5 +1,9 @@
+import os
+
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from dotenv import load_dotenv
 from routers.inspector import router as inspector_router
 from routers.inspector.services import SupabaseConfigurationError
 from routers.auth import router as auth_router
@@ -9,7 +13,28 @@ from routers.inspections import router as inspections_router
 from routers.civilian import router as civilian_router
 from routers.ai import router as ai_router
 
+load_dotenv()
+
 app = FastAPI(title="Intelligent Food Inspection API")
+
+default_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+configured_origins = os.getenv("CORS_ORIGINS") or os.getenv("FRONTEND_URL", "")
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in configured_origins.split(",")
+    if origin.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins or default_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.exception_handler(SupabaseConfigurationError)
