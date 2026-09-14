@@ -54,32 +54,48 @@ function MyComplaints() {
       const matchesSearch =
         `${name} ${id} ${city}`.toLowerCase().includes(search.toLowerCase())
 
-      const normStatus = (item.status || "").toLowerCase().trim()
+      const normStatus = (item.status || "").toLowerCase().trim().replace(/_/g, " ")
       let matchesStatus = true
       if (statusFilter === "review") {
-        matchesStatus = ["review", "under review"].includes(normStatus)
+        matchesStatus = normStatus.includes("review") || normStatus.includes("pending")
       } else if (statusFilter === "inspection") {
-        matchesStatus = ["under inspection", "under_inspection", "inspection"].includes(normStatus)
+        matchesStatus = normStatus.includes("inspect")
       } else if (statusFilter === "resolved") {
-        matchesStatus = ["resolved", "completed", "action taken", "action_taken"].includes(normStatus)
+        matchesStatus =
+          normStatus.includes("resolv") ||
+          normStatus.includes("complet") ||
+          normStatus.includes("action") ||
+          normStatus.includes("fix") ||
+          normStatus.includes("close")
       }
 
       return matchesSearch && matchesStatus
     })
   }, [complaints, search, statusFilter])
 
-  // Summary counts
+  // Summary counts from live database records
   const totalCount = complaints?.length || 0
   const reviewCount =
-    complaints?.filter((c) => ["review", "under review"].includes((c.status || "").toLowerCase().trim())).length || 0
+    complaints?.filter((c) => {
+      const s = (c.status || "").toLowerCase().trim().replace(/_/g, " ")
+      return s.includes("review") || s.includes("pending")
+    }).length || 0
   const inspectionCount =
-    complaints?.filter((c) =>
-      ["under inspection", "under_inspection", "inspection"].includes((c.status || "").toLowerCase().trim())
-    ).length || 0
+    complaints?.filter((c) => {
+      const s = (c.status || "").toLowerCase().trim().replace(/_/g, " ")
+      return s.includes("inspect")
+    }).length || 0
   const resolvedCount =
-    complaints?.filter((c) =>
-      ["resolved", "completed", "action taken", "action_taken"].includes((c.status || "").toLowerCase().trim())
-    ).length || 0
+    complaints?.filter((c) => {
+      const s = (c.status || "").toLowerCase().trim().replace(/_/g, " ")
+      return (
+        s.includes("resolv") ||
+        s.includes("complet") ||
+        s.includes("action") ||
+        s.includes("fix") ||
+        s.includes("close")
+      )
+    }).length || 0
 
   const getStatusBadge = (status) => {
     const norm = (status || "").toLowerCase()

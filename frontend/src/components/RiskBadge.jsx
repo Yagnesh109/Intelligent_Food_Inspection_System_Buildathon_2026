@@ -9,6 +9,7 @@ function RiskBadge({ risk }) {
     MEDIUM: "risk-medium",
     HIGH: "risk-high",
     CRITICAL: "risk-critical",
+    EMERGENCY: "risk-critical",
   };
 
   return (

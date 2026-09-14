@@ -1775,6 +1775,10 @@
   margin-bottom: 0;
 }
 
+.analytics-workload-card {
+  grid-column: 1 / -1;
+}
+
 .performance-cell {
   display: flex;
   align-items: center;

@@ -130,13 +130,9 @@ function Analytics() {
 
       <div className="page-header analytics-page-header">
         <div>
-          <p className="details-eyebrow">Executive Intelligence & Database Reporting</p>
-          <h1>Analytics & System Intelligence</h1>
-          <p>Real-time analytics computed directly from your live Supabase food inspection database.</p>
+          <h1>Analytics</h1>
+          <p>Live food inspection metrics and workload overview.</p>
         </div>
-        <span className="dashboard-live-status">
-          <span /> Live database telemetry
-        </span>
       </div>
 
       {/* Control & Filter Toolbar */}
@@ -378,7 +374,7 @@ function Analytics() {
           )}
         </article>
 
-        <article className="details-card">
+        <article className="details-card analytics-workload-card">
           <div className="card-header">
             <div>
               <h2><Users size={18} /> Registered Inspectors Workload</h2>
