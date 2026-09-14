@@ -1,6 +1,7 @@
 .sidebar {
   width: 250px;
   height: 100vh;
+  min-height: 0;
   background: #ffffff;
   border-right: 1px solid #e5e7eb;
 
@@ -67,9 +68,12 @@
 }
 
 .sidebar-menu {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  padding: 16px 12px 0;
+  padding: 16px 12px 12px;
 }
 
 .sidebar-link {
@@ -110,7 +114,10 @@
 
 .sidebar-bottom {
   margin-top: auto;
-  padding: 0 12px 15px;
+  flex-shrink: 0;
+  padding: 12px 12px 15px;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
 }
 
 .sidebar-bottom .sidebar-section-title {

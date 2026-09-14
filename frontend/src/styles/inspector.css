@@ -1144,3 +1144,73 @@
   cursor: pointer;
 }
 
+/* Responsive polish for inspector workflows */
+@media (max-width: 900px) {
+  .inspector-page {
+    max-width: 100%;
+  }
+
+  .inspector-page-header,
+  .active-section-heading,
+  .task-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inspector-toolbar {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-filter-group,
+  .toolbar-search {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .tasks-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .inspector-page {
+    padding: 0 0 24px;
+  }
+
+  .inspector-page-header h1 {
+    font-size: 24px;
+    line-height: 1.18;
+  }
+
+  .inspector-stats-grid,
+  .tasks-grid,
+  .evidence-grid,
+  .evidence-gallery-grid,
+  .active-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inspector-toolbar {
+    flex-direction: column;
+  }
+
+  .toolbar-filter-group,
+  .toolbar-search,
+  .toolbar-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .task-card,
+  .active-inspection-checklist,
+  .profile-card {
+    padding: 16px;
+  }
+
+  .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+

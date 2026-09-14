@@ -21,6 +21,28 @@ body {
   color: #111827;
 }
 
+body {
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+span,
+strong,
+small,
+a,
+button {
+  overflow-wrap: anywhere;
+}
+
 button,
 input,
 textarea,

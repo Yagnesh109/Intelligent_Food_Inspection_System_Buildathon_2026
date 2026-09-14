@@ -3912,3 +3912,247 @@
   .running-inspection-card > .complaint-status { grid-column: 2; justify-self: start; }
 }
 
+/* Final responsive safety layer for all role dashboards */
+.admin-dashboard,
+.manager-dashboard,
+.inspector-dashboard,
+.establishment-dashboard,
+.analytics-page,
+.civilian-home,
+.workflow-page,
+.establishment-page,
+.establishment-detail-page,
+.risk-page,
+.violations-page,
+.corrective-page,
+.users-page,
+.settings-page,
+.assistant-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.dashboard-panel,
+.details-card,
+.summary-card,
+.page-header,
+.inspector-toolbar,
+.table-container {
+  min-width: 0;
+}
+
+.table-container,
+.dashboard-risk-table,
+.establishment-table-card,
+.analytics-table-card {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .dashboard-summary-grid,
+  .risk-summary-grid,
+  .ai-summary-grid,
+  .corrective-summary-grid,
+  .users-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .violation-summary-grid,
+  .analytics-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-content {
+    padding: 22px;
+  }
+
+  .dashboard-page-header,
+  .page-header,
+  .inspector-page-header,
+  .civilian-welcome,
+  .card-header,
+  .dashboard-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-live-status {
+    align-self: flex-start;
+  }
+
+  .dashboard-section-grid--top,
+  .dashboard-section-grid--middle,
+  .dashboard-section-grid--bottom,
+  .analytics-grid--top,
+  .analytics-grid--middle,
+  .analytics-grid--bottom,
+  .risk-overview-grid,
+  .risk-detail-grid,
+  .ai-detection-layout,
+  .corrective-details-grid,
+  .user-detail-layout,
+  .assistant-layout,
+  .civilian-dashboard-grid,
+  .complaint-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-panel--wide,
+  .analytics-workload-card,
+  .details-card--wide {
+    grid-column: auto;
+  }
+
+  .inspector-toolbar,
+  .establishment-filters,
+  .violation-filters,
+  .inspection-filters,
+  .corrective-filters,
+  .users-filters,
+  .compliance-filter-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-content {
+    padding: 16px;
+  }
+
+  .dashboard-page-header h1,
+  .page-header h1,
+  .analytics-page-header h1,
+  .civilian-welcome h1,
+  .inspector-page-header h1 {
+    font-size: 24px;
+    line-height: 1.18;
+  }
+
+  .dashboard-page-header p,
+  .page-header p,
+  .analytics-page-header p,
+  .civilian-welcome p:last-child,
+  .inspector-page-header p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .dashboard-summary-grid,
+  .risk-summary-grid,
+  .ai-summary-grid,
+  .corrective-summary-grid,
+  .analytics-summary-grid,
+  .users-summary-grid,
+  .establishment-summary-grid,
+  .detail-summary-grid,
+  .inspection-summary-grid,
+  .violation-summary-grid,
+  .civilian-stat-grid,
+  .directory-details-grid,
+  .restaurant-directory-grid,
+  .manager-complaint-detail-grid,
+  .inspection-selected-establishment,
+  .inspection-checklist-grid,
+  .inspection-inspector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-panel,
+  .details-card,
+  .complaint-form--directory,
+  .inspection-workspace-form {
+    padding: 16px;
+  }
+
+  .inspector-toolbar,
+  .establishment-filters,
+  .violation-filters,
+  .inspection-filters,
+  .corrective-filters,
+  .users-filters,
+  .compliance-filter-group,
+  .toolbar-filter-group,
+  .toolbar-search {
+    width: 100%;
+    max-width: none !important;
+    grid-template-columns: 1fr;
+  }
+
+  .inspector-toolbar,
+  .civilian-search-row,
+  .complaint-form-actions,
+  .inspection-workspace-actions,
+  .complaint-manager-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primary-action,
+  .secondary-action,
+  .danger-action,
+  .inspection-workspace-actions button,
+  .complaint-manager-actions button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .dashboard-risk-row {
+    grid-template-columns: minmax(78px, 1fr) auto;
+  }
+
+  .dashboard-risk-track {
+    grid-column: 1 / -1;
+  }
+
+  .manager-complaint-summary,
+  .running-inspection-card,
+  .civilian-place {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .manager-complaint-summary-meta,
+  .manager-complaint-chevron,
+  .running-inspection-card > .complaint-status,
+  .civilian-place-score,
+  .civilian-place-arrow {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-content {
+    padding: 12px;
+  }
+
+  .dashboard-summary-grid .summary-card,
+  .summary-card {
+    min-height: 104px;
+    padding: 14px;
+  }
+
+  .dashboard-summary-grid .summary-card strong,
+  .summary-card strong,
+  .civilian-stat strong {
+    font-size: 22px;
+  }
+
+  .dashboard-panel,
+  .details-card,
+  .complaint-form--directory,
+  .inspection-workspace-form {
+    padding: 14px;
+  }
+}
+
