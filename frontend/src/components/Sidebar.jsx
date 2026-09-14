@@ -9,6 +9,7 @@ import {
   X,
   LogOut,
 } from "lucide-react";
+import logoImg from "../assets/nirmalahar-logo.png";
 import { roleMenuItems, systemMenuItems } from "../data/roles";
 import { useAuth } from "../context/AuthContext";
 import "../styles/sidebar.css";
@@ -71,17 +72,9 @@ function Sidebar({ isOpen, onClose }) {
 
   return (
     <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
-      <div className="sidebar-header">
-        <div className="brand">
-          <div className="brand-icon" style={{ background: isCivilian ? '#fff7ed' : '#ecfdf5', color: isCivilian ? '#c2410c' : '#059669' }}>
-            <ShieldCheck size={22} />
-          </div>
-          <div className="brand-text">
-            <h2>NirmalAhar</h2>
-            <span style={{ fontSize: 11, color: isCivilian ? '#c2410c' : '#059669', fontWeight: 600 }}>
-              {portalLabel}
-            </span>
-          </div>
+      <div className="sidebar-header" style={{ padding: "0 12px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className="brand" style={{ display: "flex", alignItems: "center", width: "100%", height: "100%" }}>
+          <img src={logoImg} alt="NirmalAhar" style={{ height: "66px", width: "100%", maxWidth: "216px", objectFit: "contain", objectPosition: "center center" }} />
         </div>
 
         <button className="sidebar-close" onClick={onClose} aria-label="Close sidebar">
@@ -89,7 +82,6 @@ function Sidebar({ isOpen, onClose }) {
         </button>
       </div>
 
-      <div className="sidebar-section-title">{isCivilian ? "PUBLIC FOOD SAFETY" : "INSPECTION WORKFLOW"}</div>
 
       <nav className="sidebar-menu">
         {navigationItems.map((item) => {

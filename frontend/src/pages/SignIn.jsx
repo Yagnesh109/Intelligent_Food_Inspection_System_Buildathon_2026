@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, Navigate, useNavigate } from "react-router-dom"
-import { ShieldCheck } from "lucide-react"
+import logoImg from "../assets/nirmalahar-logo.png"
 import api from "../services/api"
 import { useAuth } from "../context/AuthContext"
 import "../styles/auth.css"
@@ -37,7 +37,34 @@ function SignIn() {
     }
   }
 
-  return <main className="auth-page"><section className="auth-card"><div className="auth-brand"><div className="auth-brand-mark"><ShieldCheck size={22} /></div><div><strong>NirmalAhar</strong><span>Food safety network</span></div></div><div className="auth-heading"><p className="details-eyebrow">Secure access</p><h1>Welcome back</h1><p>Sign in to continue to your inspection workspace.</p></div><form className="auth-form" onSubmit={submit}><label>Username<input name="username" value={form.username} onChange={update} autoComplete="username" required placeholder="Enter your username" /></label><label>Password<input name="password" type="password" value={form.password} onChange={update} autoComplete="current-password" required placeholder="Enter your password" /></label>{error && <p className="auth-error" role="alert">{error}</p>}<button className="auth-submit" type="submit" disabled={submitting}>{submitting ? "Signing in..." : "Sign in"}</button></form><p className="auth-switch">New to NirmalAhar? <Link to="/signup">Create an account</Link></p></section></main>
+  return (
+    <main className="auth-page">
+      <section className="auth-card">
+        <div className="auth-brand" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, marginBottom: 24, textAlign: "center" }}>
+          <img src={logoImg} alt="NirmalAhar Logo" style={{ height: 46, objectFit: "contain" }} />
+          <span style={{ fontSize: 12, color: "#64748b", fontWeight: 600 }}>Food Safety & Inspection Network</span>
+        </div>
+        <div className="auth-heading">
+          <p className="details-eyebrow">Secure access</p>
+          <h1>Welcome back</h1>
+          <p>Sign in to continue to your inspection workspace.</p>
+        </div>
+        <form className="auth-form" onSubmit={submit}>
+          <label>
+            Username
+            <input name="username" value={form.username} onChange={update} autoComplete="username" required placeholder="Enter your username" />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" value={form.password} onChange={update} autoComplete="current-password" required placeholder="Enter your password" />
+          </label>
+          {error && <p className="auth-error" role="alert">{error}</p>}
+          <button className="auth-submit" type="submit" disabled={submitting}>{submitting ? "Signing in..." : "Sign in"}</button>
+        </form>
+        <p className="auth-switch">New to NirmalAhar? <Link to="/signup">Create an account</Link></p>
+      </section>
+    </main>
+  )
 }
 
 export default SignIn

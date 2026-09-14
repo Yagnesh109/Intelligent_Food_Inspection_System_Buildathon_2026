@@ -13,6 +13,26 @@ def get_inspectors():
     return _require_supabase().table("app_users").select("user_id, username").eq("role", "inspector").order("username").execute().data
 
 
+@router.get("/users")
+def get_all_users():
+    from routers.inspector.services import _require_supabase
+    client = _require_supabase()
+    response = client.table("app_users").select("id, user_id, username, role, created_at").order("created_at", desc=True).execute()
+    return response.data or []
+
+
+@router.get("/users/{user_id}")
+def get_user_by_id(user_id: str):
+    from routers.inspector.services import _require_supabase
+    client = _require_supabase()
+    res = client.table("app_users").select("id, user_id, username, role, created_at").eq("user_id", user_id).execute()
+    if not res.data:
+        res = client.table("app_users").select("id, user_id, username, role, created_at").eq("id", user_id).execute()
+    if not res.data:
+        raise HTTPException(status_code=404, detail="User not found")
+    return res.data[0]
+
+
 @router.post("/signup", response_model=AuthResponse, status_code=status.HTTP_201_CREATED)
 def signup(request: SignUpRequest):
     try:

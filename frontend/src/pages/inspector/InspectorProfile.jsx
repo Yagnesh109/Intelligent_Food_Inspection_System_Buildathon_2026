@@ -43,7 +43,6 @@ function InspectorProfile() {
       <div className="inspector-page-header">
         <div>
           <h1>Inspector Profile</h1>
-          <p>Official food safety enforcement credential and operational activity summary.</p>
         </div>
         <div className="inspector-badge-pill">
           Food Safety Authority
